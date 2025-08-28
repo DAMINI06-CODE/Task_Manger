@@ -1,0 +1,17 @@
+{
+	"name": "task-manager",
+	"private": true,
+	"workspaces": ["frontend", "backend"],
+	"scripts": {
+		"dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+		"dev:backend": "npm run dev --prefix backend",
+		"dev:frontend": "npm run dev --prefix frontend",
+		"db:reset": "rimraf backend/dev.db && npm run db:push --prefix backend"
+	},
+	"devDependencies": {
+		"concurrently": "^9.1.2",
+		"cross-env": "^7.0.3",
+		"rimraf": "^6.0.1"
+	}
+}
+
